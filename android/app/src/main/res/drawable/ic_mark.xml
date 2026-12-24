@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The shop's mark, the same shapes as src/ui/Logo.tsx. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android" android:width="108dp" android:height="108dp" android:viewportWidth="108" android:viewportHeight="108">
+    <group android:scaleX="0.102" android:scaleY="0.102" android:translateX="23.4" android:translateY="-2.1">
+        <path android:pathData="M62 364A300 300 0 1 1 62 736A273 273 0 1 0 62 364Z" android:fillColor="#0556C9" />
+        <path android:pathData="M447 413A226 226 0 1 0 447 675A197 197 0 1 1 447 413Z" android:fillColor="#530457" />
+        <path android:pathData="M268 410H332A12 12 0 0 1 344 422V497H425A12 12 0 0 1 437 509V568A12 12 0 0 1 425 580H344V660A12 12 0 0 1 332 672H268A12 12 0 0 1 256 660V580H175A12 12 0 0 1 163 568V509A12 12 0 0 1 175 497H256V422A12 12 0 0 1 268 410Z" android:fillColor="#C3141B" />
+        <path android:pathData="M213 605C290 620 330 668 313 732C250 716 204 672 213 605Z" android:fillColor="#530457" android:strokeColor="#ffffff" android:strokeWidth="12" android:strokeLineJoin="round" />
+        <path android:pathData="M246 641L299 713" android:strokeColor="#ffffff" android:strokeWidth="9" android:strokeLineCap="round" />
+    </group>
+</vector>

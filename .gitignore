@@ -1,0 +1,12 @@
+node_modules/
+dist/
+shots/
+__pycache__/
+*.log
+*.keystore
+.DS_Store
+.netlify/
+
+# Working notes about the client. This repository is public.
+PRODUCT.md
+.impeccable/

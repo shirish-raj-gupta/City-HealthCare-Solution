@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Launch screen: the two crescents turn once around the cross, as they do inside the app. -->
+<animated-vector xmlns:android="http://schemas.android.com/apk/res/android" xmlns:aapt="http://schemas.android.com/aapt">
+    <aapt:attr name="android:drawable">
+        <vector android:width="288dp" android:height="288dp" android:viewportWidth="288" android:viewportHeight="288">
+            <path android:fillColor="#ffffff" android:pathData="M144 48A96 96 0 1 1 144 240A96 96 0 1 1 144 48Z" />
+            <group android:scaleX="0.262" android:scaleY="0.262" android:translateX="65.4" android:translateY="-0.1">
+                <group android:name="blue" android:pivotX="300" android:pivotY="550">
+                    <path android:pathData="M62 364A300 300 0 1 1 62 736A273 273 0 1 0 62 364Z" android:fillColor="#0556C9" />
+                </group>
+                <group android:name="plum" android:pivotX="300" android:pivotY="550">
+                    <path android:pathData="M447 413A226 226 0 1 0 447 675A197 197 0 1 1 447 413Z" android:fillColor="#530457" />
+                </group>
+                <path android:pathData="M268 410H332A12 12 0 0 1 344 422V497H425A12 12 0 0 1 437 509V568A12 12 0 0 1 425 580H344V660A12 12 0 0 1 332 672H268A12 12 0 0 1 256 660V580H175A12 12 0 0 1 163 568V509A12 12 0 0 1 175 497H256V422A12 12 0 0 1 268 410Z" android:fillColor="#C3141B" />
+                <path android:pathData="M213 605C290 620 330 668 313 732C250 716 204 672 213 605Z" android:fillColor="#530457" android:strokeColor="#ffffff" android:strokeWidth="12" android:strokeLineJoin="round" />
+                <path android:pathData="M246 641L299 713" android:strokeColor="#ffffff" android:strokeWidth="9" android:strokeLineCap="round" />
+            </group>
+        </vector>
+    </aapt:attr>
+    <target android:name="blue">
+        <aapt:attr name="android:animation">
+            <objectAnimator android:propertyName="rotation" android:valueFrom="0" android:valueTo="360" android:duration="900" android:interpolator="@android:interpolator/fast_out_slow_in" />
+        </aapt:attr>
+    </target>
+    <target android:name="plum">
+        <aapt:attr name="android:animation">
+            <objectAnimator android:propertyName="rotation" android:valueFrom="0" android:valueTo="-360" android:duration="900" android:interpolator="@android:interpolator/fast_out_slow_in" />
+        </aapt:attr>
+    </target>
+</animated-vector>

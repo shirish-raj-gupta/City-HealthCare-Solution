@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="brand">#0556C9</color>
+    <color name="colorPrimary">@color/brand</color>
+    <color name="colorPrimaryDark">@color/brand</color>
+    <color name="colorAccent">@color/brand</color>
+</resources>

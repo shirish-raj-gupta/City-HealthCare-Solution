@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">City Health Care</string>
+    <string name="title_activity_main">City Health Care</string>
+    <string name="package_name">in.cityhealthcare.agra</string>
+    <string name="custom_url_scheme">in.cityhealthcare.agra</string>
+</resources>

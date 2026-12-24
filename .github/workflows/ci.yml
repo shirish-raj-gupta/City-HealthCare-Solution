@@ -1,0 +1,139 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    name: Tests, and a walk through the app
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.13'
+      - run: npm ci
+      - run: npm test
+      - run: npm run build
+      - run: pip install playwright pillow && playwright install --with-deps chromium
+      - name: Book, deliver, extend, and send an ambulance in a real browser
+        run: python scripts/flow.py --shots shots
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: walk-pictures
+          path: shots
+
+  android:
+    name: Build the Android app
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: 21
+          cache: gradle
+      - run: npm ci
+      - run: npm run build
+      - run: npx cap sync android
+      - name: Use the demo signing key when there is one
+        # Without it every build is signed with a new key, and a phone has to remove the old app before it takes a new one.
+        env:
+          KEY: ${{ secrets.DEMO_KEYSTORE }}
+        run: |
+          mkdir -p ~/.android
+          if [ -n "$KEY" ]; then echo "$KEY" | base64 --decode > ~/.android/debug.keystore; fi
+      - name: Assemble the APK
+        working-directory: android
+        run: ./gradlew --no-daemon assembleDebug
+      - run: cp android/app/build/outputs/apk/debug/app-debug.apk City-Health-Care.apk && ls -l City-Health-Care.apk
+      - uses: actions/upload-artifact@v7
+        with:
+          name: apk
+          path: City-Health-Care.apk
+          if-no-files-found: error
+
+  phone:
+    name: Use it on Android ${{ matrix.android }}
+    needs: android
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { api: 30, android: 11 }
+          - { api: 36, android: 16 }
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+      - uses: actions/download-artifact@v8
+        with:
+          name: apk
+      - name: Let the emulator use the processor directly
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+      - uses: ReactiveCircus/android-emulator-runner@a421e43855164a8197daf9d8d40fe71c6996bb0d # v2.38.0
+        with:
+          api-level: ${{ matrix.api }}
+          target: google_apis
+          arch: x86_64
+          profile: pixel_5
+          cores: 4
+          ram-size: 4096M
+          disable-animations: false
+          script: node scripts/phone.mjs City-Health-Care.apk pictures/android-${{ matrix.android }}
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: phone-pictures-${{ matrix.android }}
+          path: pictures
+
+  release:
+    name: Publish the APK
+    needs: [check, phone]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write # replace the android-latest release
+    steps:
+      - uses: actions/download-artifact@v8
+        with:
+          name: apk
+      - uses: actions/download-artifact@v8
+        with:
+          pattern: phone-pictures-*
+          merge-multiple: true
+          path: pictures
+      - env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          (cd pictures && zip -qr ../phone-pictures.zip .)
+          gh release delete android-latest --yes --cleanup-tag || true
+          gh release create android-latest City-Health-Care.apk phone-pictures.zip --target "$GITHUB_SHA" \
+            --title "Android app (latest build)" \
+            --notes "Demo app, built from ${GITHUB_SHA::7} and tried on Android 11 and 16. To install, open City-Health-Care.apk on an Android phone (8 or newer) and allow installs from this source. phone-pictures.zip holds the screenshots from those two phones."

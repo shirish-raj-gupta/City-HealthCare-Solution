@@ -1,0 +1,10 @@
+{
+  "appId": "in.cityhealthcare.agra",
+  "appName": "City Health Care",
+  "webDir": "dist",
+  "plugins": {
+    "SystemBars": { "style": "DARK", "initialViewportFitValueHint": "cover" },
+    "SplashScreen": { "launchAutoHide": false },
+    "LocalNotifications": { "smallIcon": "ic_stat_care", "iconColor": "#0556C9" }
+  }
+}
